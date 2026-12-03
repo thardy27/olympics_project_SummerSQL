@@ -24,6 +24,7 @@ FROM TIL_PORTFOLIO_PROJECTS.WILLS_B2S.OLYMPICS_RAW
 CREATE OR REPLACE TABLE STG_OLYMPICS (
     id              integer,
     name            varchar(90),
+    sex             varchar(2),
     age             integer,
     height          integer,
     weight          integer,
@@ -39,4 +40,11 @@ CREATE OR REPLACE TABLE STG_OLYMPICS (
     noc_region      varchar(32),
     noc_notes       varchar(30)
 )
+;
+
+-- DATA INSERTION --
+
+INSERT INTO stg_olympics
+SELECT *
+FROM TIL_PORTFOLIO_PROJECTS.WILLS_B2S.OLYMPICS_RAW
 ;
