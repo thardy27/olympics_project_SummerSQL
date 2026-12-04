@@ -62,4 +62,22 @@ FROM event_distinct
 
 -- RESULTS -- 
 
-
+INSERT INTO FACT_RESULTS
+SELECT
+    ROW_NUMBER () OVER (order by 2,3,4,5,6,7) AS RESULT_ID,
+    athlete_id,
+    age,
+    team_id,
+    game_id,
+    event_id,
+    medal
+FROM STG_OLYMPICS O
+JOIN DIM_ATHLETES A
+    ON O.ID = A.ATHLETE_ID
+JOIN DIM_EVENTS   E
+    ON O.EVENT = E.EVENT
+JOIN DIM_GAMES    G
+    ON O.YEAR = G.YEAR
+JOIN DIM_TEAMS    T
+    ON O.TEAM = T.TEAM
+    ;
